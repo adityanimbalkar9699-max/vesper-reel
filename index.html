@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en" data-theme="golden-party">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vesper Reel — Birthday Film &amp; Memory Studio</title>
+  <meta name="description" content="A customizable birthday cinema website with video &amp; photo reel playback, interactive cake blowout, friendship timeline, wishes wall, and .webm reel export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Top Navigation Chrome -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#theater" class="brand" aria-label="Vesper Reel home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span id="navBrandText">A Film For Kabir</span>
+      </a>
+      <nav class="main-nav" aria-label="Sections">
+        <a href="#theater">Film</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#gallery">Memories</a>
+        <a href="#wish">Make a Wish</a>
+        <a href="#wishes">Wishes</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-quiet guest-hide" id="btnGuestToggle" title="Preview as guest (P)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Preview</span>
+        </button>
+        <button type="button" class="btn btn-accent guest-hide" id="btnOpenStudio" aria-haspopup="dialog" aria-controls="studioDrawer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Customize</span>
+        </button>
+        <button type="button" class="btn btn-quiet guest-only" id="btnExitGuest">
+          <span>Edit Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO MOMENT: Full-Bleed Birthday Cinema Reel Theater -->
+    <section class="theater-section" id="theater" aria-label="Birthday Film Theater">
+      <div class="theater-shell" id="theaterShell">
+        <div class="reel-stage" id="reelStage" role="region" aria-label="Video and photo reel player">
+          <!-- Slide layers rendered dynamically -->
+          <div class="reel-layer is-active" id="reelLayerA"></div>
+          <div class="reel-layer" id="reelLayerB"></div>
+          <div class="reel-vignette" aria-hidden="true"></div>
+
+          <!-- Festive Minimal SVG Bunting Garland -->
+          <svg class="bunting-garland" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 8 Q300 44 600 18 T1200 10" fill="none" stroke="rgba(42,30,23,0.22)" stroke-width="1.6"/>
+            <polygon points="75,18 115,21 90,52" fill="#e05a3e" opacity="0.92"/>
+            <polygon points="175,26 215,28 192,58" fill="#f0b23e" opacity="0.94"/>
+            <polygon points="275,30 315,29 296,60" fill="#4f8e7c" opacity="0.9"/>
+            <polygon points="375,27 415,25 397,56" fill="#e98c6f" opacity="0.92"/>
+            <polygon points="475,22 515,20 496,51" fill="#f0b23e" opacity="0.92"/>
+            <polygon points="620,17 660,18 640,49" fill="#e05a3e" opacity="0.92"/>
+            <polygon points="725,19 765,20 744,50" fill="#4f8e7c" opacity="0.9"/>
+            <polygon points="830,20 870,19 850,50" fill="#f0b23e" opacity="0.94"/>
+            <polygon points="935,18 975,16 955,48" fill="#e98c6f" opacity="0.92"/>
+            <polygon points="1040,15 1080,12 1060,44" fill="#e05a3e" opacity="0.92"/>
+          </svg>
+
+          <!-- Opening Curtain Overlay -->
+          <div class="curtain-overlay" id="curtainOverlay">
+            <div class="curtain-inner">
+              <p class="eyebrow" id="heroEyebrow">Birthday Tribute &middot; Directed With Care</p>
+              <h1 class="hero-title" id="heroTitle">Happy Birthday, Kabir.</h1>
+              <p class="hero-subtitle" id="heroSubtitle">A short film of the nights we laughed too loud, the plans that worked out, and the chapter waiting next.</p>
+              <div class="curtain-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="btnStartFilm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4l13 8-13 8V4z" />
+                  </svg>
+                  <span>Play Birthday Film</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-lg guest-hide" id="btnHeroAddMedia">
+                  <span>Add Photos &amp; Videos</span>
+                </button>
+              </div>
+              <p class="curtain-hint guest-hide">Drop your own photos and video clips in Customize &mdash; everything stays privately on your device.</p>
+            </div>
+          </div>
+
+          <!-- Active Reel Caption -->
+          <div class="reel-caption" id="reelCaption" aria-live="polite" hidden>
+            <div class="reel-caption-meta">
+              <span id="captionIndex">01 / 04</span>
+              <span id="captionDate"></span>
+              <span id="captionLocation"></span>
+            </div>
+            <p id="captionText"></p>
+          </div>
+        </div>
+
+        <!-- Cinema Controls Rail -->
+        <div class="theater-controls" id="theaterControls">
+          <div class="chapter-bars" id="chapterBars" role="tablist" aria-label="Reel scenes"></div>
+          <div class="controls-row">
+            <div class="controls-left">
+              <button type="button" class="icon-btn" id="btnPrevSlide" aria-label="Previous scene (Left arrow)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="icon-btn icon-btn-primary" id="btnPlayPause" aria-label="Play or pause film (Space)">
+                <svg id="iconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8V4z"/></svg>
+                <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnNextSlide" aria-label="Next scene (Right arrow)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <span class="scene-readout" id="sceneReadout">Ready to play</span>
+            </div>
+            <div class="controls-right">
+              <button type="button" class="icon-btn" id="btnToggleSound" aria-label="Toggle soundtrack">
+                <svg id="iconSoundOff" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+                <svg id="iconSoundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="display:none"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
+              </button>
+              <button type="button" class="pill-btn" id="btnSpeed" aria-label="Change playback speed">1&times;</button>
+              <button type="button" class="pill-btn guest-hide" id="btnQuickExport" title="Render downloadable .webm video">Export Reel</button>
+              <button type="button" class="icon-btn" id="btnConfetti" aria-label="Trigger celebration confetti (C)" title="Confetti (C)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/><path d="M19 16l.8 2 .8.8-.8.8-.8 2-.8-2-.8-.8.8-.8.8-2z"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnFullscreen" aria-label="Toggle fullscreen theater">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EDITORIAL CHAPTER / COUNTDOWN SPLIT -->
+    <section class="section countdown-section" aria-label="Birthday chapter and countdown">
+      <div class="container split-chapter reveal">
+        <div class="chapter-stat">
+          <p class="eyebrow">The Next Chapter</p>
+          <div class="big-age" id="displayAge">21</div>
+          <p class="chapter-from">With gratitude, from <strong id="displayFrom">Your Best Friend</strong></p>
+        </div>
+        <div class="chapter-body">
+          <h2 class="section-heading" id="toastHeadline">Another orbit around the sun, still effortlessly making everyone feel at home.</h2>
+          <p class="section-lede" id="toastBody">Click Play above for the tribute reel, scroll through the chapters below, add your favorite clips together, and blow out the candles before you leave.</p>
+          <div class="countdown-strip" id="countdownStrip" aria-live="polite">
+            <div class="cd-unit"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">Days</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">Hours</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">Minutes</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">Seconds</span></div>
+          </div>
+          <p class="cd-banner" id="cdBanner" hidden>It is officially your day. Cue the film and make a wish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FRIENDSHIP TIMELINE -->
+    <section class="section" id="timeline" aria-labelledby="timelineTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Chronicle</p>
+            <h2 class="section-heading" id="timelineTitle">The moments that turned strangers into family.</h2>
+          </div>
+          <button type="button" class="btn btn-quiet guest-hide" id="btnEditTimeline">Edit Chapters</button>
+        </div>
+        <ol class="timeline-list" id="timelineList"></ol>
+      </div>
+    </section>
+
+    <!-- 4. PHOTO & VIDEO MEMORY WALL -->
+    <section class="section" id="gallery" aria-labelledby="galleryTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Memory Archive</p>
+            <h2 class="section-heading" id="galleryTitle">Every frame worth replaying twice.</h2>
+          </div>
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter memories">
+            <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+            <button type="button" class="filter-chip" data-filter="image">Photos</button>
+            <button type="button" class="filter-chip" data-filter="video">Videos</button>
+            <button type="button" class="filter-chip" data-filter="favorite">Favorites</button>
+          </div>
+        </div>
+
+        <label class="dropzone guest-hide" id="galleryDropzone" tabindex="0">
+          <input type="file" id="quickFileInput" accept="image/*,video/*" multiple hidden />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 16V4m0 0l-4 4m4-4l4 4" />
+            <path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3" />
+          </svg>
+          <div>
+            <strong>Drop friendship photos or videos here</strong>
+            <span>JPG, PNG, WebP, GIF, MP4, WebM, MOV &mdash; saved privately in your browser (IndexedDB).</span>
+          </div>
+        </label>
+
+        <div class="memory-grid" id="memoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE CAKE & WAX-SEALED LETTER -->
+    <section class="section wish-section" id="wish" aria-labelledby="wishTitle">
+      <div class="container wish-layout">
+        <div class="cake-column reveal">
+          <p class="eyebrow">Finale</p>
+          <h2 class="section-heading" id="wishTitle">Close your eyes and blow out the candles.</h2>
+          <p class="section-lede">Tap the candles directly, use the button below, or enable your microphone to actually blow them out and unseal your birthday letter.</p>
+
+          <div class="cake-stage" id="cakeStage">
+            <svg class="cake-svg" id="cakeSvg" viewBox="0 0 420 300" role="img" aria-label="Interactive birthday cake with lit candles">
+              <defs>
+                <linearGradient id="cakeFrost" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fffaf3" />
+                  <stop offset="100%" stop-color="#fde8d8" />
+                </linearGradient>
+                <linearGradient id="cakeBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f2b8a0" />
+                  <stop offset="100%" stop-color="#d87f68" />
+                </linearGradient>
+                <linearGradient id="cakeBottom" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7d388" />
+                  <stop offset="100%" stop-color="#e3a94c" />
+                </linearGradient>
+                <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255,204,70,0.88)" />
+                  <stop offset="100%" stop-color="rgba(255,140,40,0)" />
+                </radialGradient>
+              </defs>
+              <!-- Stand & soft celebratory shadow -->
+              <ellipse cx="210" cy="272" rx="158" ry="15" fill="rgba(42,30,23,0.14)" />
+              <rect x="192" y="236" width="36" height="32" rx="6" fill="#e5b869" />
+              <ellipse cx="210" cy="236" rx="148" ry="18" fill="#fffdf9" stroke="rgba(42,30,23,0.08)" />
+              <!-- Lower tier (vanilla sponge & golden cream) -->
+              <rect x="86" y="168" width="248" height="66" rx="16" fill="url(#cakeBottom)" />
+              <path d="M86 180 Q114 204 142 184 T198 184 T254 184 T310 184 T334 180 L334 170 Q210 156 86 170 Z" fill="url(#cakeFrost)" />
+              <!-- Upper tier (strawberry blush) -->
+              <rect x="128" y="114" width="164" height="58" rx="14" fill="url(#cakeBody)" />
+              <path d="M128 124 Q152 144 176 128 T224 128 T272 128 T292 124 L292 114 Q210 102 128 114 Z" fill="url(#cakeFrost)" />
+              <!-- Festive sprinkles -->
+              <rect x="116" y="206" width="10" height="4" rx="2" fill="#d94f30" transform="rotate(-18 121 208)" />
+              <rect x="158" y="216" width="10" height="4" rx="2" fill="#4f8e7c" transform="rotate(22 163 218)" />
+              <rect x="208" y="204" width="10" height="4" rx="2" fill="#fffdf9" transform="rotate(-12 213 206)" />
+              <rect x="256" y="214" width="10" height="4" rx="2" fill="#d94f30" transform="rotate(14 261 216)" />
+              <rect x="296" y="202" width="10" height="4" rx="2" fill="#4f8e7c" transform="rotate(-24 301 204)" />
+              <rect x="156" y="148" width="9" height="4" rx="2" fill="#f0b23e" transform="rotate(18 160 150)" />
+              <rect x="204" y="154" width="9" height="4" rx="2" fill="#fffdf9" transform="rotate(-15 208 156)" />
+              <rect x="254" y="146" width="9" height="4" rx="2" fill="#4f8e7c" transform="rotate(24 258 148)" />
+              <g id="candleGroup"></g>
+            </svg>
+          </div>
+
+          <div class="wish-actions">
+            <button type="button" class="btn btn-primary" id="btnBlowCandles">Blow Out Candles</button>
+            <button type="button" class="btn btn-outline" id="btnMicBlow">Use Microphone</button>
+            <button type="button" class="btn btn-quiet" id="btnRelight" hidden>Relight Candles</button>
+          </div>
+          <p class="mic-status" id="micStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="letter-column reveal">
+          <div class="envelope" id="envelope">
+            <div class="envelope-seal" id="envelopeSeal">
+              <button type="button" class="seal-btn" id="btnOpenLetter" aria-expanded="false" aria-controls="letterPaper">
+                <span class="seal-monogram" id="sealMonogram">K</span>
+                <span class="seal-caption">Tap to open letter</span>
+              </button>
+            </div>
+            <article class="letter-paper" id="letterPaper" aria-hidden="true">
+              <p class="letter-date" id="letterDateLine">Birthday Letter</p>
+              <h3 class="letter-salutation" id="letterSalutation">Dear Kabir,</h3>
+              <div class="letter-text" id="letterText"></div>
+              <p class="letter-signoff">Always rooting for you,<br /><strong id="letterFrom">Your Best Friend</strong></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REASONS & FRIENDS GUESTBOOK -->
+    <section class="section" id="wishes" aria-labelledby="wishesTitle">
+      <div class="container wishes-split">
+        <div class="reasons-col reveal">
+          <p class="eyebrow">Small Truths</p>
+          <h2 class="section-heading" id="wishesTitle">A few reasons you are impossible to replace.</h2>
+          <div class="reason-card" id="reasonCard" aria-live="polite">
+            <span class="reason-count" id="reasonCount">01 / 05</span>
+            <p class="reason-quote" id="reasonQuote"></p>
+            <div class="reason-controls">
+              <button type="button" class="btn btn-quiet" id="btnPrevReason">Previous</button>
+              <button type="button" class="btn btn-outline" id="btnNextReason">Next Reason</button>
+            </div>
+          </div>
+          <div class="capsule-card" id="capsuleCard">
+            <div class="capsule-head">
+              <span class="reason-count">Time Capsule &middot; Open Next Birthday</span>
+              <button type="button" class="text-btn" id="btnToggleCapsule" aria-expanded="false">Peek Promise</button>
+            </div>
+            <p class="capsule-body" id="capsuleBody" hidden></p>
+          </div>
+        </div>
+
+        <div class="guestbook-col reveal">
+          <p class="eyebrow">Guestbook</p>
+          <h3 class="guestbook-heading">Leave a birthday wish.</h3>
+          <form class="wish-form" id="wishForm">
+            <div class="field-row">
+              <label class="field">
+                <span>Your Name</span>
+                <input type="text" id="wishAuthor" maxlength="48" placeholder="Aarav" required />
+              </label>
+              <label class="field">
+                <span>Relation (optional)</span>
+                <input type="text" id="wishTag" maxlength="32" placeholder="College crew" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Message</span>
+              <textarea id="wishMessage" rows="3" maxlength="400" placeholder="Write something they will want to reread next year..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Sign the Wish Wall</button>
+          </form>
+          <div class="wishes-wall" id="wishesWall"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerText">Made for Kabir with Vesper Reel &mdash; 100% private in your browser.</p>
+      <p class="footer-shortcuts guest-hide">Keys: <kbd>Space</kbd> Play &middot; <kbd>&larr;/&rarr;</kbd> Skip &middot; <kbd>E</kbd> Customize &middot; <kbd>P</kbd> Preview &middot; <kbd>C</kbd> Confetti &middot; <kbd>?</kbd> Help</p>
+    </div>
+  </footer>
+
+  <!-- Keyboard Shortcuts Modal (?) -->
+  <div class="shortcuts-modal" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" hidden>
+    <div class="shortcuts-card">
+      <div class="capsule-head">
+        <h3 id="shortcutsTitle">Keyboard Shortcuts</h3>
+        <button type="button" class="icon-btn" id="btnCloseShortcuts" aria-label="Close shortcuts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <dl class="shortcuts-list">
+        <dt><kbd>Space</kbd></dt><dd>Play or pause birthday film</dd>
+        <dt><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></dt><dd>Previous or next scene / memory</dd>
+        <dt><kbd>E</kbd></dt><dd>Open Customize Studio</dd>
+        <dt><kbd>P</kbd></dt><dd>Toggle Guest Preview Mode</dd>
+        <dt><kbd>C</kbd></dt><dd>Fire celebration confetti &amp; chime</dd>
+        <dt><kbd>?</kbd></dt><dd>Show or hide this shortcut sheet</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Close open modal or drawer</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Customize Studio Slide-Over Drawer -->
+  <aside class="studio-backdrop" id="studioBackdrop" hidden></aside>
+  <aside class="studio-drawer" id="studioDrawer" role="dialog" aria-modal="true" aria-labelledby="studioTitle" hidden>
+    <div class="studio-header">
+      <div>
+        <p class="eyebrow">Studio</p>
+        <h2 id="studioTitle">Customize Birthday Film</h2>
+      </div>
+      <button type="button" class="icon-btn" id="btnCloseStudio" aria-label="Close customize studio (Esc)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="studio-tabs" role="tablist" aria-label="Customization tabs">
+      <button type="button" class="studio-tab is-active" data-tab="media" role="tab" aria-selected="true">Media</button>
+      <button type="button" class="studio-tab" data-tab="story" role="tab" aria-selected="false">Story</button>
+      <button type="button" class="studio-tab" data-tab="style" role="tab" aria-selected="false">Style &amp; Sound</button>
+      <button type="button" class="studio-tab" data-tab="export" role="tab" aria-selected="false">Export</button>
+    </div>
+
+    <div class="studio-body">
+      <!-- Tab: Media -->
+      <div class="studio-panel is-active" data-panel="media">
+        <label class="dropzone dropzone-compact" id="studioDropzone">
+          <input type="file" id="studioFileInput" accept="image/*,video/*" multiple hidden />
+          <strong>+ Upload Photos or Videos</strong>
+          <span>Stored privately in IndexedDB (handles large video clips).</span>
+        </label>
+        <div class="media-toolbar">
+          <span id="mediaCountLabel">0 scenes</span>
+          <button type="button" class="text-btn" id="btnClearDemos">Remove demo posters</button>
+        </div>
+        <div class="studio-media-list" id="studioMediaList"></div>
+      </div>
+
+      <!-- Tab: Story -->
+      <div class="studio-panel" data-panel="story" hidden>
+        <form class="studio-form" id="storyForm">
+          <div class="field-row">
+            <label class="field"><span>Friend's Name</span><input type="text" id="inFriendName" maxlength="40" /></label>
+            <label class="field"><span>Turning Age</span><input type="number" id="inAge" min="1" max="120" /></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Birthday Date</span><input type="date" id="inBirthDate" /></label>
+            <label class="field"><span>From (Your Name)</span><input type="text" id="inFromName" maxlength="40" /></label>
+          </div>
+          <label class="field"><span>Hero Eyebrow</span><input type="text" id="inEyebrow" maxlength="60" /></label>
+          <label class="field"><span>Hero Subtitle</span><textarea id="inSubtitle" rows="2" maxlength="220"></textarea></label>
+          <label class="field"><span>Chapter Headline</span><input type="text" id="inToastHeadline" maxlength="120" /></label>
+          <label class="field"><span>Chapter Intro Note</span><textarea id="inToastBody" rows="2" maxlength="260"></textarea></label>
+          <label class="field"><span>Birthday Letter (revealed after candles)</span><textarea id="inLetter" rows="6" maxlength="2500"></textarea></label>
+          <label class="field"><span>Reasons (one per line)</span><textarea id="inReasons" rows="5"></textarea></label>
+          <label class="field"><span>Next Birthday Time Capsule Promise</span><textarea id="inCapsule" rows="3" maxlength="800" placeholder="A promise or memory to open next birthday..."></textarea></label>
+          <button type="submit" class="btn btn-primary btn-full">Save Story Details</button>
+        </form>
+
+        <div class="studio-divider"></div>
+        <div class="media-toolbar">
+          <strong>Timeline Chapters</strong>
+          <button type="button" class="text-btn" id="btnAddTimeline">+ Add Chapter</button>
+        </div>
+        <div class="studio-timeline-list" id="studioTimelineList"></div>
+      </div>
+
+      <!-- Tab: Style & Sound -->
+      <div class="studio-panel" data-panel="style" hidden>
+        <p class="panel-label">Birthday Mood Theme</p>
+        <div class="theme-grid" id="themeGrid">
+          <button type="button" class="theme-swatch" data-set-theme="golden-party">
+            <span class="swatch-dot" style="background:#FFF8F0;border-color:#C43E27;"></span><span>Golden Party</span>
+          </button>
+          <button type="button" class="theme-swatch" data-set-theme="confetti-cream">
+            <span class="swatch-dot" style="background:#F7FAFE;border-color:#2553B8;"></span><span>Confetti Cream</span>
+          </button>
+          <button type="button" class="theme-swatch" data-set-theme="sunset-polaroid">
+            <span class="swatch-dot" style="background:#FDF2E9;border-color:#B23F1E;"></span><span>Sunset Polaroid</span>
+          </button>
+          <button type="button" class="theme-swatch" data-set-theme="cinema-night">
+            <span class="swatch-dot" style="background:#161311;border-color:#D4AD5A;"></span><span>Cinema Night</span>
+          </button>
+        </div>
+
+        <div class="studio-divider"></div>
+        <p class="panel-label">Film Options</p>
+        <label class="toggle-row"><span>Subtle film grain texture</span><input type="checkbox" id="chkGrain" checked /></label>
+        <label class="toggle-row"><span>Ambient golden bokeh particles</span><input type="checkbox" id="chkParticles" checked /></label>
+        <label class="toggle-row"><span>Loop film automatically</span><input type="checkbox" id="chkLoop" checked /></label>
+
+        <div class="studio-divider"></div>
+        <p class="panel-label">Soundtrack</p>
+        <label class="field">
+          <span>Music Source</span>
+          <select id="selMusicMode">
+            <option value="synth">Built-in Warm Birthday Music Box</option>
+            <option value="custom">Custom Uploaded Song</option>
+            <option value="off">Silent</option>
+          </select>
+        </label>
+        <label class="dropzone dropzone-compact" id="audioDropzone">
+          <input type="file" id="audioFileInput" accept="audio/*" hidden />
+          <strong id="audioFileName">Upload MP3 / M4A / WAV (optional)</strong>
+          <span>Plays softly while the film runs; stored locally.</span>
+        </label>
+        <label class="field">
+          <span>Volume</span>
+          <input type="range" id="inVolume" min="0" max="1" step="0.05" value="0.45" />
+        </label>
+      </div>
+
+      <!-- Tab: Export -->
+      <div class="studio-panel" data-panel="export" hidden>
+        <p class="panel-label">Render Birthday Video (<code>.webm</code>)</p>
+        <p class="panel-note">Generates a downloadable <strong>1280&times;720</strong> animated video directly in your browser (opening title card + Ken Burns photo scenes + captions + closing card). Note: uploaded <code>&lt;video&gt;</code> clips play smoothly in the Theater Reel; the <code>.webm</code> exporter renders image &amp; title scenes.</p>
+        <button type="button" class="btn btn-primary btn-full" id="btnExportVideo">Render &amp; Download .webm Reel</button>
+        <div class="export-progress" id="exportProgress" hidden>
+          <div class="export-track"><div class="export-fill" id="exportFill"></div></div>
+          <span id="exportStatus">Preparing frames...</span>
+        </div>
+
+        <div class="studio-divider"></div>
+        <p class="panel-label">Backup &amp; Gifting</p>
+        <div class="export-actions">
+          <button type="button" class="btn btn-accent btn-full" id="btnCopyShareLink">Copy Shareable Personalized Link</button>
+          <button type="button" class="btn btn-outline btn-full" id="btnExportJson">Export Story Backup (.json)</button>
+          <label class="btn btn-outline btn-full file-btn">
+            <span>Import Story Backup (.json)</span>
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-quiet btn-full" id="btnEnterGuest">Preview as Guest (Hide Edit UI)</button>
+          <button type="button" class="btn btn-danger btn-full" id="btnResetDemo">Reset to Demo Content</button>
+        </div>
+        <p class="panel-note">Tip: Use <strong>Copy Shareable Personalized Link</strong> to send your friend their name, letter, reasons, timeline, and theme right in the URL (zero server). For real photos/videos on GitHub Pages, place files in <code>assets/</code> and rename <code>assets/manifest.example.json</code> to <code>assets/manifest.json</code>.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Fullscreen Photo / Video Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Memory viewer" hidden>
+    <button type="button" class="lightbox-close icon-btn" id="lbClose" aria-label="Close viewer (Esc)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev icon-btn" id="lbPrev" aria-label="Previous memory">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <figure class="lightbox-stage">
+      <div class="lightbox-media" id="lbMedia"></div>
+      <figcaption class="lightbox-caption">
+        <strong id="lbTitle"></strong>
+        <span id="lbMeta"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next icon-btn" id="lbNext" aria-label="Next memory">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

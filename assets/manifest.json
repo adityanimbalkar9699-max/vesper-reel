@@ -1,0 +1,4 @@
+{
+  "comment": "Add real photo/video entries under assets/ here so they load automatically on GitHub Pages (see assets/manifest.example.json). Empty array falls back to built-in demo posters.",
+  "items": []
+}

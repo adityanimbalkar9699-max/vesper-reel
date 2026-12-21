@@ -1,0 +1,27 @@
+{
+  "comment": "Copy this file to assets/manifest.json after putting your real photos/videos in assets/. Push to GitHub so your friend sees them live on the GitHub Pages link.",
+  "items": [
+    {
+      "kind": "image",
+      "src": "assets/photo-01.jpg",
+      "name": "Opening Scene",
+      "caption": "Our favorite photo together.",
+      "date": "2024",
+      "location": "Goa",
+      "duration": 6,
+      "motion": "kb-zoom-in",
+      "favorite": true
+    },
+    {
+      "kind": "video",
+      "src": "assets/clip-01.mp4",
+      "name": "Birthday Laughs",
+      "caption": "That moment we could not stop laughing.",
+      "date": "2025",
+      "location": "Home",
+      "duration": 15,
+      "startSec": 0,
+      "favorite": true
+    }
+  ]
+}
