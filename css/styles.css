@@ -109,7 +109,7 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -689,6 +689,308 @@ body.no-grain .film-grain {
   font-size: 13px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* 1.5. 3D Scroll-Driven Video & Depth Cinema */
+.scroll-cinema-section {
+  position: relative;
+  height: 310vh;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 42%, var(--surface-elev), var(--bg) 72%);
+}
+
+.scroll-cinema-section.is-disabled {
+  display: none;
+}
+
+.sc-sticky {
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 68px);
+  min-height: 560px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 0 26px;
+}
+
+.sc-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sc-hud-top {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sc-hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-eyebrow {
+  margin: 0;
+}
+
+.sc-mode-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sc-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sc-stage-3d {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  transform-style: preserve-3d;
+}
+
+.sc-frame {
+  position: relative;
+  z-index: 3;
+  width: min(740px, 72vw);
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  padding: 8px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.24));
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 36px 88px rgba(42, 30, 23, 0.24), 0 12px 28px rgba(42, 30, 23, 0.12);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+[data-theme="cinema-night"] .sc-frame {
+  background: linear-gradient(145deg, rgba(255, 240, 210, 0.18), rgba(255, 240, 210, 0.04));
+  box-shadow: 0 40px 96px rgba(0, 0, 0, 0.62);
+}
+
+.sc-frame-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-elev);
+}
+
+.sc-media-stack {
+  position: absolute;
+  inset: 0;
+}
+
+.sc-media-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  display: block;
+  will-change: opacity, transform;
+}
+
+.sc-media-layer.is-visible {
+  opacity: 1;
+}
+
+.sc-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.sc-frame-hud {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(30, 22, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fffaf3;
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sc-frame-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.sc-timecode {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: #f2cf84;
+}
+
+/* Orbiting 3D Floating Polaroids */
+.sc-orbit {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  width: clamp(130px, 14vw, 196px);
+  padding: 8px 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 48px rgba(42, 30, 23, 0.18);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.sc-orbit img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.sc-orbit-cap {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-orbit-1 { left: 5%; top: 14%; }
+.sc-orbit-2 { right: 5%; top: 12%; }
+.sc-orbit-3 { left: 6%; bottom: 16%; }
+.sc-orbit-4 { right: 6%; bottom: 16%; }
+
+/* Bottom Story Beats & Scrub Rail */
+.sc-bottom {
+  position: relative;
+  z-index: 4;
+}
+
+.sc-beats {
+  position: relative;
+  min-height: 108px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.sc-beat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.sc-beat-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.sc-beat-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.sc-beat-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.sc-progress-rail {
+  position: relative;
+  height: 4px;
+  max-width: 420px;
+  margin: 22px auto 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.sc-progress-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.sc-tick {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  transform: translate(-50%, -50%);
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.sc-tick.is-reached {
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* 2. Countdown Chapter Split */
@@ -1786,6 +2088,11 @@ kbd {
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .main-nav { display: none; }
+  .sc-orbit { width: 120px; }
+  .sc-orbit-1 { left: 2%; }
+  .sc-orbit-2 { right: 2%; }
+  .sc-orbit-3,
+  .sc-orbit-4 { display: none; }
   .split-chapter,
   .wish-layout,
   .wishes-split {
@@ -1809,6 +2116,13 @@ kbd {
   .section { padding: 64px 0; }
   .theater-shell { width: calc(100% - 20px); }
   .reel-stage { min-height: 440px; aspect-ratio: 4 / 5; }
+  .scroll-cinema-section { height: 240vh; }
+  .sc-sticky { top: 60px; height: calc(100vh - 60px); min-height: 520px; padding: 18px 0 20px; }
+  .sc-frame { width: min(92vw, 420px); aspect-ratio: 16 / 10; }
+  .sc-orbit { display: none; }
+  .sc-hint { display: none; }
+  .sc-beats { min-height: 106px; }
+  .sc-frame-hud { font-size: 10px; padding: 5px 10px; }
   .bunting-garland { height: 44px; }
   .curtain-overlay { padding: 68px 18px 26px; }
   .reel-caption { left: 18px; right: 18px; bottom: 18px; }
@@ -1824,6 +2138,11 @@ kbd {
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .scroll-cinema-section { height: auto; }
+  .sc-sticky { position: static; height: auto; min-height: 0; padding: 48px 0; gap: 24px; }
+  .sc-beat { position: static; opacity: 1; transform: none; display: none; }
+  .sc-beat:first-child { display: flex; }
+  .sc-orbit, .sc-canvas, .sc-progress-rail { display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .candle-flame,
   .reel-layer.is-active .kb-zoom-in,

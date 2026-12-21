@@ -32,6 +32,7 @@
     lightboxIdx: -1,
     dragIdx: -1,
     fx: null,
+    scroll3d: null,
     objectUrls: [],
   };
 
@@ -51,6 +52,7 @@
     "theme",
     "grain",
     "particles",
+    "scroll3d",
     "loop",
   ];
 
@@ -146,7 +148,7 @@
     if (typeof raw.theme === "string" && Object.prototype.hasOwnProperty.call(THEME_ACCENTS, raw.theme)) {
       clean.theme = raw.theme;
     }
-    for (const bk of ["grain", "particles", "loop"]) {
+    for (const bk of ["grain", "particles", "scroll3d", "loop"]) {
       if (typeof raw[bk] === "boolean") clean[bk] = raw[bk];
     }
     return clean;
@@ -270,6 +272,10 @@
       state.fx.setAccent(THEME_ACCENTS[theme] || "#c43e27");
       state.fx.setEnabled(state.config.particles);
     }
+    if (state.scroll3d) {
+      state.scroll3d.setTheme(theme);
+      state.scroll3d.setEnabled(state.config.scroll3d !== false);
+    }
     Audio.setVolume(state.config.volume);
     Audio.mode = state.config.musicMode || "synth";
 
@@ -300,6 +306,7 @@
     renderCandles();
     renderReason();
     renderTimeline();
+    if (state.scroll3d) state.scroll3d.refresh(state.media, state.config);
   }
 
   function renderCountdown() {
@@ -754,6 +761,7 @@
     renderChapterBars();
     renderGallery();
     renderStudioMedia();
+    if (state.scroll3d) state.scroll3d.refresh(state.media, state.config);
     if (state.started) showSlide(state.media.length - 1);
     showToast(`Added ${files.length} ${files.length === 1 ? "memory" : "memories"} privately.`);
   }
@@ -775,6 +783,7 @@
     renderStudioTimeline();
     $("chkGrain").checked = Boolean(state.config.grain);
     $("chkParticles").checked = Boolean(state.config.particles);
+    $("chkScroll3d").checked = state.config.scroll3d !== false;
     $("chkLoop").checked = Boolean(state.config.loop);
     $("selMusicMode").value = state.config.musicMode || "synth";
     $("inVolume").value = String(state.config.volume ?? 0.45);
@@ -879,17 +888,38 @@
         const upBtn = h("button", { type: "button", className: "mini-btn", disabled: idx === 0, textContent: "↑ Up" });
         const dnBtn = h("button", { type: "button", className: "mini-btn", disabled: idx === state.media.length - 1, textContent: "↓ Down" });
         const playBtn = h("button", { type: "button", className: "mini-btn", textContent: "Play Here" });
+        const scrollBtn = item.kind === "video"
+          ? h("button", {
+              type: "button",
+              className: "mini-btn",
+              textContent: state.config.scrollVideoId === item.id ? "3D Scroll Active" : "Use in 3D Scroll",
+            })
+          : null;
         const delBtn = h("button", { type: "button", className: "mini-btn is-danger", textContent: "Remove" });
 
         upBtn.addEventListener("click", () => moveMedia(idx, -1));
         dnBtn.addEventListener("click", () => moveMedia(idx, 1));
         playBtn.addEventListener("click", () => { closeStudio(); goToSlide(idx, true); });
+        if (scrollBtn) {
+          scrollBtn.addEventListener("click", () => {
+            state.config.scrollVideoId = item.id;
+            S.saveConfig(state.config);
+            if (state.scroll3d) state.scroll3d.refresh(state.media, state.config);
+            renderStudioMedia();
+            showToast("Bound clip to 3D Scroll Cinema!");
+          });
+        }
         delBtn.addEventListener("click", async () => {
           if (!item.isDemo) await S.deleteMedia(item.id);
+          if (state.config.scrollVideoId === item.id) {
+            state.config.scrollVideoId = "";
+            S.saveConfig(state.config);
+          }
           state.media.splice(idx, 1);
           renderChapterBars();
           renderGallery();
           renderStudioMedia();
+          if (state.scroll3d) state.scroll3d.refresh(state.media, state.config);
           showToast("Removed scene.");
         });
 
@@ -902,7 +932,7 @@
             h("label", { className: "field" }, [h("span", { textContent: "Duration (sec)" }), durIn]),
             h("label", { className: "field" }, [h("span", { textContent: item.kind === "video" ? "Start offset (sec)" : "Motion" }), secondControl]),
           ]),
-          h("div", { className: "studio-item-actions" }, [upBtn, dnBtn, playBtn, delBtn]),
+          h("div", { className: "studio-item-actions" }, [upBtn, dnBtn, playBtn, scrollBtn, delBtn]),
         ]);
         card.addEventListener("dragstart", (e) => {
           const activeTag = (document.activeElement?.tagName || "").toLowerCase();
@@ -950,6 +980,7 @@
     renderChapterBars();
     renderGallery();
     renderStudioMedia();
+    if (state.scroll3d) state.scroll3d.refresh(state.media, state.config);
     showToast("Scene order updated.");
   }
 
@@ -1131,6 +1162,7 @@
       renderChapterBars();
       renderGallery();
       renderStudioMedia();
+      if (state.scroll3d) state.scroll3d.refresh(state.media, state.config);
       showToast("Demo posters hidden.");
     });
 
@@ -1167,6 +1199,7 @@
 
     $("chkGrain").addEventListener("change", (e) => { state.config.grain = e.target.checked; S.saveConfig(state.config); applyThemeAndPrefs(); });
     $("chkParticles").addEventListener("change", (e) => { state.config.particles = e.target.checked; S.saveConfig(state.config); applyThemeAndPrefs(); });
+    $("chkScroll3d").addEventListener("change", (e) => { state.config.scroll3d = e.target.checked; S.saveConfig(state.config); applyThemeAndPrefs(); });
     $("chkLoop").addEventListener("change", (e) => { state.config.loop = e.target.checked; S.saveConfig(state.config); });
     $("selMusicMode").addEventListener("change", (e) => { state.config.musicMode = e.target.value; S.saveConfig(state.config); Audio.setMode(e.target.value); syncSoundIcons(); });
     $("inVolume").addEventListener("input", (e) => { state.config.volume = Number(e.target.value); S.saveConfig(state.config); Audio.setVolume(state.config.volume); });
@@ -1284,6 +1317,24 @@
       layerA.classList.add("is-active");
     }
     wireEvents();
+    state.scroll3d = new global.VesperScroll3D({
+      section: $("scrollCinema"),
+      frame: $("scFrame"),
+      glare: $("scGlare"),
+      mediaStack: $("scMediaStack"),
+      canvas: $("scrollFxCanvas"),
+      orbits: [$("scOrbit0"), $("scOrbit1"), $("scOrbit2"), $("scOrbit3")],
+      beats: Array.from(document.querySelectorAll(".sc-beat")),
+      ticks: Array.from(document.querySelectorAll(".sc-tick")),
+      progressFill: $("scProgressFill"),
+      timecodeEl: $("scTimecode"),
+      modePillEl: $("scModePill"),
+      hintEl: $("scHint"),
+      labelEl: $("scFrameLabel"),
+      buntingEl: document.querySelector(".bunting-garland"),
+      ageEl: $("displayAge"),
+    });
+    state.scroll3d.refresh(state.media, state.config);
     setupScrollReveal();
     if (new URLSearchParams(global.location.search).get("guest") === "1") {
       document.body.classList.add("is-guest");

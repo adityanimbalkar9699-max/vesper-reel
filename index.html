@@ -28,6 +28,7 @@
       </a>
       <nav class="main-nav" aria-label="Sections">
         <a href="#theater">Film</a>
+        <a href="#scrollCinema">3D Reel</a>
         <a href="#timeline">Timeline</a>
         <a href="#gallery">Memories</a>
         <a href="#wish">Make a Wish</a>
@@ -142,6 +143,84 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5. 3D SCROLL-DRIVEN VIDEO & DEPTH CINEMA -->
+    <section class="scroll-cinema-section" id="scrollCinema" aria-label="3D scroll-driven birthday video experience">
+      <div class="sc-sticky">
+        <canvas id="scrollFxCanvas" class="sc-canvas" aria-hidden="true"></canvas>
+
+        <div class="container sc-hud-top">
+          <div class="sc-hud-left">
+            <span class="eyebrow sc-eyebrow">3D Scroll Cinema</span>
+            <span class="sc-mode-pill" id="scModePill">3D Photo Sequence</span>
+          </div>
+          <span class="sc-hint" id="scHint">Scroll slowly to glide through memories in 3D depth</span>
+        </div>
+
+        <div class="sc-stage-3d">
+          <figure class="sc-orbit sc-orbit-1" id="scOrbit0" aria-hidden="true">
+            <img alt="" />
+            <figcaption class="sc-orbit-cap">Frame 01</figcaption>
+          </figure>
+          <figure class="sc-orbit sc-orbit-2" id="scOrbit1" aria-hidden="true">
+            <img alt="" />
+            <figcaption class="sc-orbit-cap">Frame 02</figcaption>
+          </figure>
+          <figure class="sc-orbit sc-orbit-3" id="scOrbit2" aria-hidden="true">
+            <img alt="" />
+            <figcaption class="sc-orbit-cap">Frame 03</figcaption>
+          </figure>
+          <figure class="sc-orbit sc-orbit-4" id="scOrbit3" aria-hidden="true">
+            <img alt="" />
+            <figcaption class="sc-orbit-cap">Frame 04</figcaption>
+          </figure>
+
+          <div class="sc-frame" id="scFrame">
+            <div class="sc-frame-inner">
+              <div class="sc-media-stack" id="scMediaStack"></div>
+              <div class="sc-glare" id="scGlare" aria-hidden="true"></div>
+              <div class="sc-frame-hud">
+                <span class="sc-frame-label" id="scFrameLabel">3D SCROLL REEL</span>
+                <span class="sc-timecode" id="scTimecode">00:00 / 00:16</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container sc-bottom">
+          <div class="sc-beats">
+            <div class="sc-beat is-active" data-beat="0">
+              <span class="sc-beat-kicker">01 &middot; Opening Frame</span>
+              <h2 class="sc-beat-title">Scroll the film made for Kabir.</h2>
+              <p class="sc-beat-sub">Every twist, laugh, and milestone suspended in depth.</p>
+            </div>
+            <div class="sc-beat" data-beat="1">
+              <span class="sc-beat-kicker">02 &middot; The Memories</span>
+              <h2 class="sc-beat-title">Unplanned nights that became classics.</h2>
+              <p class="sc-beat-sub">Frames tilt forward as you scroll — upload a video clip to scrub it live.</p>
+            </div>
+            <div class="sc-beat" data-beat="2">
+              <span class="sc-beat-kicker">03 &middot; Turning Point</span>
+              <h2 class="sc-beat-title">Always showing up when it mattered.</h2>
+              <p class="sc-beat-sub">The kind of friendship that turns ordinary years into a story worth replaying.</p>
+            </div>
+            <div class="sc-beat" data-beat="3">
+              <span class="sc-beat-kicker">04 &middot; Next Orbit</span>
+              <h2 class="sc-beat-title">Here is to chapter 21.</h2>
+              <p class="sc-beat-sub">Keep scrolling to blow out the candles and unseal your birthday letter.</p>
+            </div>
+          </div>
+
+          <div class="sc-progress-rail" aria-hidden="true">
+            <div class="sc-progress-fill" id="scProgressFill"></div>
+            <span class="sc-tick" style="left:0%"></span>
+            <span class="sc-tick" style="left:33%"></span>
+            <span class="sc-tick" style="left:66%"></span>
+            <span class="sc-tick" style="left:100%"></span>
           </div>
         </div>
       </div>
@@ -456,6 +535,7 @@
         <p class="panel-label">Film Options</p>
         <label class="toggle-row"><span>Subtle film grain texture</span><input type="checkbox" id="chkGrain" checked /></label>
         <label class="toggle-row"><span>Ambient golden bokeh particles</span><input type="checkbox" id="chkParticles" checked /></label>
+        <label class="toggle-row"><span>3D scroll video animation</span><input type="checkbox" id="chkScroll3d" checked /></label>
         <label class="toggle-row"><span>Loop film automatically</span><input type="checkbox" id="chkLoop" checked /></label>
 
         <div class="studio-divider"></div>
@@ -532,6 +612,7 @@
   <script src="js/storage.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/fx.js"></script>
+  <script src="js/scroll3d.js"></script>
   <script src="js/exporter.js"></script>
   <script src="js/app.js"></script>
 </body>

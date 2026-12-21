@@ -71,6 +71,8 @@
     theme: "golden-party",
     grain: false,
     particles: true,
+    scroll3d: true,
+    scrollVideoId: "",
     loop: true,
     musicMode: "synth",
     volume: 0.45,
